@@ -17,3 +17,8 @@ Ignition is a development accelerator and platform that combines good developmen
 5. Update all Nuget packages as needed.
 6. Either add references to Sitecore.Kernel and Sitecore.Mvc to your solution, or jump to the optional steps below.
 7. Configure deployment and item serialization using your favorite tools! We recommend using Unicorn for serialization, and there are some sample configuration files included.
+*Optional Steps*
+8. Using either the windows command prompt or a tool such as Link Shell Extensions, create a symbolic link that points to your solution root directory. Name it "Solution" and it should be located in your Site folders at the same level as your data and website folders.
+9. Create a _Publish, _Source folder in your solution root
+10. Copy the contents of your Sitecore website folder into _Source. This will give you a clean point where you can clear out your website folder and recopy from the _Source folder for a refresh. Also, you can then reference all Sitecore dll's directly in there from your projects (See step 6 above).
+11. Create a symbolic link called "Website" in the same folder as _Source. This should point to your Website folder in your deployed site.
