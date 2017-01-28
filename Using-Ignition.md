@@ -27,6 +27,12 @@ Break these out as you see fit. If you ARE using Unicorn, you'll see the Unicorn
 As mentioned before, you should generally have one controller per project. These should inherit from IgnitionController. If you do this, then you can take advantage of our View<>() overloads. There are two options for returning a view.
 
 `public ActionResult MyAction() => View<MyIgnitionViewModel>();`
+
 or
 
 `public ActionResult MyAction() => View<MyIgnitionViewModel>(a=>{/*Some work in here*/);`
+
+Version 1 assumes you're using a ViewModel that has been bound directly to your Sitecore item and requires no more configuration or setup. This will prepare your ViewModel and return it to the view.
+
+Version 2 is for when you *DO* have more configuration that you need to pass in to be done for your ViewModel. This takes anything of type Action<TIgnitionViewModel>, so you can pass in a method name, a Lambda, an anonymous method, etc. This will then get applied to your ViewModel and the ViewModel will get returned. This allows you to make simple changes with almost no effort or allows you to encapsulate logic to be reused as flexibly as you decide.
+
