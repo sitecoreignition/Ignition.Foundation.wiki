@@ -37,3 +37,22 @@ Version 1 assumes you're using a ViewModel that has been bound directly to your 
 Version 2 is for when you *DO* have more configuration that you need to pass in to be done for your ViewModel. This takes anything of type Action<TIgnitionViewModel>, so you can pass in a method name, a Lambda, an anonymous method, etc. This will then get applied to your ViewModel and the ViewModel will get returned. This allows you to make simple changes with almost no effort or allows you to encapsulate logic to be reused as flexibly as you decide.
 
 The result is **extremely** clean and concise Controller Actions.  Remember that your Action name determines the view that's used automatically. We highly suggest you take advantage of this for using Compatible Renderings, etc.
+
+### ViewModels
+Currently we only support Glass Mapper, but one of our next feature sets will include the ability to use Fortis or whatever ORM you choose! For now, your ViewModels should inherit from IgnitionViewModel (Sense a theme yet?). Then, you can create your POCO model for your View. If you're using Attribute mapping, then decorate your classes with the appropriate attributes (see <http://glass.lu> for details on configuring Glass). If you're using Fluent Mapping, then you just need to create your mapper files and make sure they're in an assembly that has the IgnitionAutomapAttribute on it. Ignition will automatically pick it up and run your mappers at Runtime. Remember that Glass may not like it if you mixa and match mapping, so follow any instructions or guidelines from Glass Mapper on this. We have used both, but settled back on attribute mapping for most of our projects.
+
+Other than that, your ViewModels are just that simple.
+### Views
+Views are also simple. Just set your model type to match your ViewModel, such as:
+
+`@model Ignition.Foundation.Core.Models.BaseModels.Page`
+
+This done, the rest is your usual Razor and Glass functionality. We have included a few additional helpers here, but those will be addressed at another point.
+
+One feature that *will* come in handy early on however, is Experience Editor Views. We take pride in creating a great editing experience for our users, so we often create views that add extra instructions, tips, etc to make the editing experience better. This is trivial to do with Ignition! just add _EE to the end of any View name! Our View Resolver will check to see if the user is in Edit Mode, and if it is it checks to see if the _EE version of the file exists. If it does, it servers that View *with no intervention on your part*.
+
+So if you have:
+MyAccordion.cshtml
+MyAccordion_EE.cshtml
+
+Ignition will serve the right one up without issue!
