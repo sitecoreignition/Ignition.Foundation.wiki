@@ -52,7 +52,12 @@ This done, the rest is your usual Razor and Glass functionality. We have include
 One feature that *will* come in handy early on however, is Experience Editor Views. We take pride in creating a great editing experience for our users, so we often create views that add extra instructions, tips, etc to make the editing experience better. This is trivial to do with Ignition! just add _EE to the end of any View name! Our View Resolver will check to see if the user is in Edit Mode, and if it is it checks to see if the _EE version of the file exists. If it does, it servers that View *with no intervention on your part*.
 
 So if you have:
-MyAccordion.cshtml
-MyAccordion_EE.cshtml
+
+`MyAccordion.cshtml`
+
+`MyAccordion_EE.cshtml`
 
 Ignition will serve the right one up without issue!
+This is really all that you need to do in code to create a component. Now, simply create the rendering in Sitecore (Controller Renderings always!) and put in your Controller name and Action name. Voila! You have a working component. *
+
+* There's lots more to do, such as adding thumbnails, setting up placeholders, and all that, but nothing more than you'd already be doing.
