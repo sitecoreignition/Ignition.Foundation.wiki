@@ -11,4 +11,9 @@ Ignition is a development accelerator and platform that combines good developmen
 
 ### Getting Started
 1. Install a clean version of Sitecore
-2. Complete any initial setup of Sitecore including installing Sitecore PowerShell Extensions
+2. Complete any initial setup of Sitecore including installing Sitecore PowerShell Extensions and any other packages you might use.
+3. Install the Ignition starter package found here: <Link to come>
+4. Create a new Ignition Project using the template above.
+5. Update all Nuget packages as needed.
+6. Either add references to Sitecore.Kernel and Sitecore.Mvc to your solution, or jump to the optional steps below.
+7. Configure deployment and item serialization using your favorite tools! We recommend using Unicorn for serialization, and there are some sample configuration files included.
