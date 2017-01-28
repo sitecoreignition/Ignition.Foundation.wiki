@@ -6,3 +6,9 @@ Ignition is a development accelerator and platform that combines good developmen
 ### Components:
 * Ignition.Foundation.Core: The core components of the framework that provide the interfaces and base classes for the whole system.
 * Ignition.Foundation.CompositionRoot: To be added to a single web project, this provides the initial configuration of our IoC container as well as creating the foundation for all the rest of the modules to be independent but still work seamlessly together.
+
+*Suggestion:* Install the Visual Studio project template from here: <https://github.com/sitecoreignition/Ignition.Foundation/blob/master/Ignition.Template.Project.zip>
+
+### Getting Started
+1. Install a clean version of Sitecore
+2. Complete any initial setup of Sitecore including installing Sitecore PowerShell Extensions
