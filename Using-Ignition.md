@@ -25,6 +25,8 @@ Break these out as you see fit. If you ARE using Unicorn, you'll see the Unicorn
 
 ### Controllers
 As mentioned before, you should generally have one controller per project. These should inherit from IgnitionController. If you do this, then you can take advantage of our View<>() overloads. There are two options for returning a view.
+
 `public ActionResult MyAction() => View<MyIgnitionViewModel>();`
 or
+
 `public ActionResult MyAction() => View<MyIgnitionViewModel>(a=>{/*Some work in here*/);`
