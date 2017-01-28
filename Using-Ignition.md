@@ -36,3 +36,4 @@ Version 1 assumes you're using a ViewModel that has been bound directly to your 
 
 Version 2 is for when you *DO* have more configuration that you need to pass in to be done for your ViewModel. This takes anything of type Action<TIgnitionViewModel>, so you can pass in a method name, a Lambda, an anonymous method, etc. This will then get applied to your ViewModel and the ViewModel will get returned. This allows you to make simple changes with almost no effort or allows you to encapsulate logic to be reused as flexibly as you decide.
 
+The result is **extremely** clean and concise Controller Actions.  Remember that your Action name determines the view that's used automatically. We highly suggest you take advantage of this for using Compatible Renderings, etc.
