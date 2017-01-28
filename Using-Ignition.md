@@ -1,3 +1,25 @@
 It's easy to get started with Ignition. If you need help setting up your solution, see the Getting Started page.
 ## Working with Ignition
 ### Projects
+Per the guidelines set out by Sitecore Helix (<http://helix.sitecore.net/>), there are three areas that we use for projects:
+1. Foundation - Class libraries and logic that is stable and referenced by other projects. For the most part, this is just the Ignition.Foundation.Core and Ignition.Foundation.CompositionRoot, but you can add your own class libraries to this area. Just be sure to include the IgnitionAutomapAttribute to your assemblyinfo.cs file so that your code gets included in the IoC wireup, etc. This segment should represent code that is the most stable in your solution, based on the Stable Dependency Principle.
+2. Feature - These are Class Libraries and Web Projects that comprise the actual features of your application. These are the things that are not site specific, and often correspond to renderings or families of renderings. These can reference Foundation modules, but should not reference other things in the Feature level and nothing in the Project segment. At most, if you need a shared project, make that the ONLY project in the Feature level that is referenced by others.
+3. Project - This is the segment that you use to define your Site, your primary site-related configurations and things that are shared across projects such as Header and Footer, etc.
+
+### Implementation
+Working with Features is the simplest starting point. We recommend that you create a Feature for every set of related functionality in your site. For example, you might create a project for your Hero components, and another for your Call To Action components. One might hold integrations, etc. The important thing is that you are as granular as is practical and as you are comfortable. We have included scripts and configurations that make deploying your code simple, even if you have many projects, so strike a balance and get coding!
+
+Since you should be keeping things modular, we also recommend that you only have one controller per project. If you find yourself needing another controller you should probably be making another project, but that's ultimately up to you. We don't try to force you into anything.
+
+### Key Components
+There are essentially 4 main project components you need to consider:
+1. The App_Config items
+2. Controllers
+3. ViewModels
+4. Views
+
+**App_Config**
+Because every project should be able to work in isolation, every project should have its own configurations. We use a folder structure that isolates configurations, such as /App_Config/Include/Site/Ignition.Feature.Hero so that any configs can follow the same convention and we can avoid collisions in naming. We also use the same naming for the config files, such as Ignition.Feature.Hero.Unicorn or Ignition.Feature.Hero.
+
+Break these out as you see fit. If you ARE using Unicorn, you'll see the Unicorn configuration file included in the project template. If you've used the optional configuration steps, you're going to just need to make sure the paths are setup in the config to match your component and you're all set. The serialization should go right through the symbolic links and things should work without further configuration.
+
